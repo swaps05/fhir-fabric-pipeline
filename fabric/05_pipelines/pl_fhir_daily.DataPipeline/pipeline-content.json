@@ -1,0 +1,36 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "6a8ddfbe-13f5-a277-4434-afeb36910820",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "load_date": {
+              "value": {
+                "value": "@if(empty(pipeline().parameters.load_date), formatDateTime(addDays(utcNow(), -1), 'yyyy-MM-dd'), pipeline().parameters.load_date)",
+                "type": "Expression"
+              },
+              "type": "string"
+            }
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "run_orchestrator",
+        "dependsOn": []
+      }
+    ],
+    "parameters": {
+      "load_date": {
+        "type": "string"
+      }
+    }
+  }
+}
