@@ -1,0 +1,43 @@
+{
+  "base_url": "https://hapi.fhir.org/baseR4",
+  "page_size": 100,
+  "max_pages_per_resource": 20,
+  "timeout_seconds": 60,
+  "max_retries": 4,
+  "raw_root": "Files/raw",
+  "resources": [
+    {"name": "Patient", "columns": {
+      "family_name": {"path": "$.name[0].family"},
+      "given_name": {"path": "$.name[0].given[0]"},
+      "gender": {"path": "$.gender"},
+      "birth_date": {"path": "$.birthDate", "type": "date"},
+      "city": {"path": "$.address[0].city"},
+      "country": {"path": "$.address[0].country"}
+    }},
+    {"name": "Encounter", "columns": {
+      "status": {"path": "$.status"},
+      "class_code": {"path": "$.class.code"},
+      "patient_id": {"path": "$.subject.reference", "type": "ref"},
+      "start_ts": {"path": "$.period.start", "type": "timestamp"},
+      "end_ts": {"path": "$.period.end", "type": "timestamp"}
+    }},
+    {"name": "Observation", "columns": {
+      "status": {"path": "$.status"},
+      "code": {"path": "$.code.coding[0].code"},
+      "code_display": {"path": "$.code.coding[0].display"},
+      "patient_id": {"path": "$.subject.reference", "type": "ref"},
+      "encounter_id": {"path": "$.encounter.reference", "type": "ref"},
+      "effective_ts": {"path": "$.effectiveDateTime", "type": "timestamp"},
+      "value_num": {"path": "$.valueQuantity.value", "type": "double"},
+      "value_unit": {"path": "$.valueQuantity.unit"}
+    }},
+    {"name": "Condition", "columns": {
+      "clinical_status": {"path": "$.clinicalStatus.coding[0].code"},
+      "code": {"path": "$.code.coding[0].code"},
+      "code_display": {"path": "$.code.coding[0].display"},
+      "patient_id": {"path": "$.subject.reference", "type": "ref"},
+      "encounter_id": {"path": "$.encounter.reference", "type": "ref"},
+      "onset_ts": {"path": "$.onsetDateTime", "type": "timestamp"}
+    }}
+  ]
+}
